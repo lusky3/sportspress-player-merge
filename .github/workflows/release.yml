@@ -149,12 +149,12 @@ jobs:
           echo "PLUGIN_SLUG=${PLUGIN_SLUG}" >> "$GITHUB_ENV"
 
       - name: Generate SBOM
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           artifact-name: sbom-${{ env.PLUGIN_SLUG }}.spdx.json
 
       - name: Create release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           files: ${{ env.ZIP_FILE }}
           generate_release_notes: true
