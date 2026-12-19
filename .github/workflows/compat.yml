@@ -52,6 +52,11 @@ jobs:
           PLUGIN_SLUG=$(basename "$GITHUB_REPOSITORY")
           ln -s "$GITHUB_WORKSPACE" "/tmp/wordpress/wp-content/plugins/$PLUGIN_SLUG"
           wp plugin install sportspress --activate --path=/tmp/wordpress
+          # WP-CLI 3.0 runs `plugin activate` in a faked admin request, where
+          # SportsPress's post-activation welcome redirect (wp_redirect + exit)
+          # kills the process before our plugin is activated, silently. Drop the
+          # redirect transient first.
+          wp transient delete _sp_activation_redirect --path=/tmp/wordpress
           wp plugin activate "$PLUGIN_SLUG" --path=/tmp/wordpress
 
       - name: Check for fatal errors
