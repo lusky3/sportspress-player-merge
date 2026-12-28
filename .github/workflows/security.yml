@@ -81,6 +81,8 @@ jobs:
         # files.
         run: bash tests/run-coverage.sh
       - name: Authenticate to SonarQube Cloud (OIDC)
+        # The pinned commit SHA is mistaken for an API key.
+        # nosemgrep: generic.secrets.security.detected-sonarqube-docs-api-key.detected-sonarqube-docs-api-key
         uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
       # CVE-2025-59844: argument injection in sonarqube-scan-action >= 4.0.0, < 6.0.0.
       # SHA-pinned rather than tag-tracked so the resolved code cannot change under us.
