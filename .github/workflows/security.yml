@@ -59,6 +59,9 @@ jobs:
   sonarcloud:
     name: SonarCloud
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      id-token: write # Exchanged for a short-lived SonarQube Cloud token
     continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,9 +80,10 @@ jobs:
         # regenerate the report here rather than share one across workflow
         # files.
         run: bash tests/run-coverage.sh
+      - name: Authenticate to SonarQube Cloud (OIDC)
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
       # CVE-2025-59844: argument injection in sonarqube-scan-action >= 4.0.0, < 6.0.0.
       # SHA-pinned rather than tag-tracked so the resolved code cannot change under us.
       - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
